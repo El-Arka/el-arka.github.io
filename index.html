@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Arka</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --agua:#e8f0f1;      /* fondo */
+  --espuma:#fafdfd;    /* superficies */
+  --casco:#12303a;     /* tinta */
+  --marea:#2d6b7a;     /* acento principal */
+  --cedro:#8a5a2b;     /* acento madera */
+  --linea:rgba(18,48,58,.16);
+  --tenue:rgba(18,48,58,.68);
+  --serif:'Spectral',Georgia,serif;
+  --sans:'Karla',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--agua);color:var(--casco);font-family:var(--serif);font-size:1.12rem;line-height:1.75;color-scheme:light}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--marea);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 clamp(1.25rem,5vw,3rem)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(232,240,241,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+.logo{font-weight:600;font-size:1.2rem;text-decoration:none;letter-spacing:.01em}
+.links{display:flex;gap:1.8rem;font-family:var(--sans);font-size:.92rem}
+.links a{text-decoration:none;color:var(--tenue)}
+.links a:hover{color:var(--marea)}
+@media(max-width:760px){.links{display:none}}
+
+/* hero */
+.hero{padding:clamp(4rem,12vw,9rem) 0 0}
+.hero h1{font-weight:300;font-size:clamp(2.4rem,7vw,5rem);line-height:1.08;letter-spacing:-.015em;max-width:15ch}
+.hero cite{display:block;margin-top:1.4rem;font-family:var(--sans);font-style:normal;font-size:.95rem;color:var(--cedro);font-weight:500}
+.hero p.lead{margin-top:2.2rem;max-width:34rem;color:var(--tenue)}
+.cta{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2.2rem;font-family:var(--sans);font-weight:500;font-size:.95rem}
+.btn{padding:.8rem 1.5rem;border-radius:2px;text-decoration:none}
+.btn-fill{background:var(--casco);color:var(--agua)}
+.btn-fill:hover{background:var(--marea)}
+.btn-line{border:1px solid var(--casco)}
+.btn-line:hover{border-color:var(--marea);color:var(--marea)}
+
+/* línea de agua: el único movimiento de la página */
+.water{display:block;width:100%;height:46px;margin-top:clamp(3rem,8vw,6rem)}
+.water path{fill:none;stroke:var(--marea);stroke-width:1.4;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.6s ease-out .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.water path{animation:none;stroke-dashoffset:0}}
+
+/* secciones */
+section{padding:clamp(4rem,9vw,7rem) 0}
+section+section{border-top:1px solid var(--linea)}
+h2{font-weight:400;font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1.2;letter-spacing:-.01em}
+.intro{margin-top:1rem;max-width:36rem;color:var(--tenue)}
+.sans{font-family:var(--sans)}
+
+/* rhema */
+blockquote{margin-top:2.6rem;max-width:40rem;font-style:italic;font-weight:300;font-size:clamp(1.3rem,2.4vw,1.7rem);line-height:1.65;border-left:3px solid var(--cedro);padding-left:1.6rem}
+blockquote cite{display:block;margin-top:1.2rem;font-family:var(--sans);font-style:normal;font-size:.9rem;color:var(--cedro);font-weight:500}
+.note{margin-top:1.6rem;font-family:var(--sans);font-size:.85rem;color:var(--tenue)}
+
+/* fundamento: dos columnas */
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3.5rem);margin-top:3rem}
+.pillar{background:var(--espuma);border-top:6px solid var(--casco);padding:2rem clamp(1.3rem,3vw,2.2rem) 2.4rem}
+.pillar.b{border-top-color:var(--cedro)}
+.pillar h3{font-weight:600;font-size:1.5rem;line-height:1.25}
+.pillar .ref{font-family:var(--sans);font-size:.9rem;color:var(--cedro);font-weight:500;margin-top:.3rem}
+.pillar .ref a,.note a{color:var(--marea);text-underline-offset:3px}
+.pillar .meta{margin-top:1.2rem;color:var(--tenue);font-size:1.02rem}
+.pillar ol{list-style:none;margin-top:1.6rem}
+.pillar li{padding:1rem 0;border-top:1px solid var(--linea)}
+.pillar li strong{display:block;font-weight:600;font-size:1.08rem}
+.pillar li em{font-family:var(--sans);font-style:normal;font-size:.85rem;color:var(--marea);font-weight:700}
+.pillar li p{font-size:.98rem;color:var(--tenue);line-height:1.6;margin-top:.2rem}
+.pillar ol{counter-reset:p}
+.pillar ol li{counter-increment:p;display:grid;grid-template-columns:2rem 1fr}
+.pillar ol li::before{content:counter(p);font-family:var(--sans);font-weight:700;color:var(--cedro);padding-top:.15rem}
+@media(max-width:820px){.pillars{grid-template-columns:1fr}}
+
+/* versículos */
+.verse{margin-top:1rem;font-style:italic;font-size:1.02rem;line-height:1.65}
+.verse .vq{display:block}
+.verse .vq+.vq{margin-top:.6rem}
+.verse cite{display:block;margin-top:.4rem;font-family:var(--sans);font-style:normal;font-size:.85rem;color:var(--cedro);font-weight:500}
+
+/* Jesucristo es el Señor */
+.lord{background:var(--casco);color:var(--agua);text-align:center;padding:clamp(3.5rem,8vw,6rem) 0}
+.lord h2{font-weight:300;font-size:clamp(1.8rem,5.2vw,3.7rem);letter-spacing:.06em;line-height:1.25}
+.lord p{margin:1.3rem auto 0;max-width:30rem;color:rgba(232,240,241,.82);font-size:1.12rem}
+.lord cite{display:block;margin-top:1.3rem;font-family:var(--sans);font-style:normal;font-size:.85rem;color:#d3a76a}
+.lord+section{border-top:0}
+
+/* misión y visión */
+.mv .sub{font-family:var(--sans);font-size:.88rem;color:var(--cedro);font-weight:500;margin:-.4rem 0 .8rem}
+.mv{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);margin-top:3rem}
+.mv h3{font-size:1.3rem;font-weight:600;margin-bottom:.8rem}
+.mv p{color:var(--tenue)}
+.values{margin-top:3.5rem}
+.values h3{font-size:1.3rem;font-weight:600}
+.values ul{list-style:none;margin-top:1.2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 2rem}
+.values li{padding:1rem 0;border-top:1px solid var(--linea);font-size:1rem;color:var(--tenue);line-height:1.6}
+.values li strong{display:block;color:var(--casco);font-weight:600}
+@media(max-width:760px){.mv{grid-template-columns:1fr}}
+
+/* planos */
+.plan{display:flex;gap:2rem;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:2.6rem;background:var(--espuma);padding:1.8rem 2rem;border-left:6px solid var(--marea)}
+.plan h3{font-size:1.4rem;font-weight:600}
+.plan p{color:var(--tenue);font-size:1rem;max-width:30rem}
+.empty{margin-top:2.6rem;border:1px dashed var(--linea);padding:2rem;color:var(--tenue);font-size:1rem;max-width:34rem}
+
+/* arkas de oración */
+.meter-wrap{margin-top:2.6rem;max-width:34rem}
+.count{display:flex;align-items:baseline;gap:.7rem;font-family:var(--serif)}
+.count .n{font-size:clamp(3.2rem,9vw,5rem);font-weight:300;line-height:1;color:var(--marea)}
+.count .of{font-size:1.3rem;color:var(--tenue)}
+.count-label{font-family:var(--sans);font-size:.92rem;color:var(--tenue);margin-top:.3rem}
+.meter{height:12px;background:rgba(18,48,58,.12);border-radius:2px;margin-top:1.3rem;overflow:hidden}
+.meter-fill{height:100%;width:0;background:var(--marea)}
+.meter-status{font-family:var(--sans);font-size:.95rem;margin-top:.9rem;color:var(--casco)}
+.arka-cta{margin-top:2.2rem}
+
+/* contacto */
+.contact-name{margin-top:2rem;font-weight:600;font-size:1.3rem}
+.contact-list{list-style:none;margin-top:1.2rem;max-width:30rem;font-family:var(--sans);font-size:1rem}
+.contact-list li{display:flex;justify-content:space-between;gap:1.5rem;padding:.85rem 0;border-top:1px solid var(--linea)}
+.contact-list li:last-child{border-bottom:1px solid var(--linea)}
+.contact-list span{color:var(--tenue)}
+.contact-list a{color:var(--marea);text-underline-offset:3px;text-align:right}
+
+footer{padding:2.5rem 0;border-top:1px solid var(--linea);font-family:var(--sans);font-size:.88rem;color:var(--tenue)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#inicio">El Arka</a>
+    <div class="links">
+      <a href="#rhema">Palabra Rhema</a>
+      <a href="#fundamento">Fundamento</a>
+      <a href="#mision">Misión y visión</a>
+      <a href="#arkas">Arkas de oración</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#videos">Videos</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <h1>Como en los días de Noé, así será la venida del Hijo del Hombre.</h1>
+    <cite>Mateo 24:37</cite>
+    <p class="lead">En los días de Noé hubo un arca que salvó a una familia del diluvio; hoy el Arka es Cristo, un refugio para la humanidad.</p>
+    <div class="cta">
+      <a class="btn btn-fill" href="#rhema">Leer la Palabra Rhema</a>
+      <a class="btn btn-line" href="#fundamento">Ver el fundamento</a>
+    </div>
+    <svg class="water" viewBox="0 0 1000 46" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 23 C 62 3, 125 3, 187 23 S 312 43, 375 23 S 500 3, 562 23 S 687 43, 750 23 S 875 3, 937 23 S 1000 33, 1000 23"/>
+    </svg>
+  </div>
+</header>
+
+<section class="lord" aria-label="Jesucristo es el Señor">
+  <div class="wrap">
+    <h2>JESUCRISTO ES EL SEÑOR</h2>
+    <p>El Arka es Cristo, y Él es la razón de todo.</p>
+    <cite>Filipenses 2:11</cite>
+  </div>
+</section>
+
+<section id="rhema">
+  <div class="wrap">
+    <h2>Palabra Rhema</h2>
+    <p class="intro">La palabra sobre la que se construye El Arka.</p>
+    <blockquote>
+      «Mas como en los días de Noé, así será la venida del Hijo del Hombre. Porque como en los días antes del diluvio estaban comiendo y bebiendo, casándose y dando en casamiento, hasta el día en que Noé entró en el arca, y no entendieron hasta que vino el diluvio y se los llevó a todos, así será también la venida del Hijo del Hombre».
+      <cite>Mateo 24:37-39, Reina-Valera 1960</cite>
+    </blockquote>
+  </div>
+</section>
+
+<section id="fundamento">
+  <div class="wrap">
+    <h2>Fundamento doctrinal</h2>
+    <p class="intro">El Arka se sostiene sobre dos columnas: el Gran Mandamiento y la Gran Comisión.</p>
+
+    <div class="pillars">
+      <article class="pillar">
+        <h3>El Gran Mandamiento: ser como Cristo</h3>
+        <p class="verse">«Y amarás al Señor tu Dios con todo tu corazón, y con toda tu alma, y con toda tu mente y con todas tus fuerzas. Este es el principal mandamiento».<cite>Marcos 12:30, Reina-Valera 1960</cite></p>
+        <p class="meta">El modelo se basa en Efesios 4:13,16, de donde salen cinco principios para la relación con Dios.</p>
+        <p class="verse"><span class="vq">«hasta que todos lleguemos a la unidad de la fe y del conocimiento del Hijo de Dios, a un varón perfecto, a la medida de la estatura de la plenitud de Cristo».</span><span class="vq">«de quien todo el cuerpo, bien concertado y unido entre sí por todas las coyunturas que se ayudan mutuamente, según la actividad propia de cada miembro, recibe su crecimiento para ir edificándose en amor».</span><cite>Efesios 4:13,16, Reina-Valera 1960</cite></p>
+        <ol>
+          <li><div><strong>Intimidad profunda</strong><em>Oración</em><p>Conexión cercana y personal con Dios, para conocerlo más y vivir su presencia cada día.</p></div></li>
+          <li><div><strong>Revelación progresiva</strong><em>Palabra</em><p>Dios se revela de manera gradual; la comprensión de su verdad crece con el tiempo y la experiencia.</p></div></li>
+          <li><div><strong>Adoración sacrificial</strong><em>Adoración</em><p>Entrega total a Dios: ponerlo en primer lugar con alabanza, gratitud y obediencia.</p></div></li>
+          <li><div><strong>Transformación gloriosa</strong><em>Ayuno</em><p>Cambio del carácter y la naturaleza para reflejar la imagen de Cristo.</p></div></li>
+          <li><div><strong>Comunión auténtica</strong><em>Comunión</em><p>Compañerismo genuino con Dios y con otros creyentes, basado en la fe y el amor.</p></div></li>
+        </ol>
+      </article>
+
+      <article class="pillar b">
+        <h3>La Gran Comisión: edificar el cuerpo de Cristo</h3>
+        <p class="verse">«Por tanto, id, y haced discípulos a todas las naciones, bautizándolos en el nombre del Padre, y del Hijo, y del Espíritu Santo; enseñándoles que guarden todas las cosas que os he mandado; y he aquí yo estoy con vosotros todos los días, hasta el fin del mundo. Amén».<cite>Mateo 28:19-20, Reina-Valera 1960</cite></p>
+        <p class="meta">Se cumple con los cinco ministerios de Efesios 4:11-12, dados para llevar a los santos a la medida de la estatura de Cristo.</p>
+        <p class="verse">«Y él mismo constituyó a unos, apóstoles; a otros, profetas; a otros, evangelistas; a otros, pastores y maestros, a fin de perfeccionar a los santos para la obra del ministerio, para la edificación del cuerpo de Cristo».<cite>Efesios 4:11-12, Reina-Valera 1960</cite></p>
+        <ol>
+          <li><div><strong>Apóstoles</strong><p>Enviados que extienden el Reino, abren camino donde aún no hay obra, establecen fundamentos y capacitan a otros para servir.</p></div></li>
+          <li><div><strong>Profetas</strong><p>Proclaman lo que Dios dice para el momento, exhortan, advierten y alinean al pueblo con Su voluntad.</p></div></li>
+          <li><div><strong>Evangelistas</strong><p>Anuncian las buenas noticias de Jesucristo, llevan a las personas a la fe y las encaminan a ser discípulos.</p></div></li>
+          <li><div><strong>Pastores</strong><p>Cuidan, guían, acompañan y alimentan al pueblo de Dios como a un rebaño.</p></div></li>
+          <li><div><strong>Maestros</strong><p>Enseñan la Palabra con claridad y afirman a cada creyente, cimentando su vida en Cristo.</p></div></li>
+        </ol>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="mision">
+  <div class="wrap">
+    <h2>Misión y visión</h2>
+    <div class="mv">
+      <div>
+        <h3>Misión</h3>
+        <p class="sub">Lo que hacemos y para quién</p>
+        <p>Ser un refugio en Cristo para personas y familias, y llevarlas a ser como Él mediante la intimidad con Dios, la revelación de Su Palabra, la adoración, la transformación y la comunión, edificando el cuerpo de Cristo por medio de los cinco ministerios.</p>
+      </div>
+      <div>
+        <h3>Visión</h3>
+        <p class="sub">Lo que esperamos ver cumplido</p>
+        <p>Ver personas y familias a salvo en Cristo y creciendo hasta la medida de la estatura de Su plenitud: una comunidad que vive en intimidad con Dios, se alimenta de Su Palabra, adora en espíritu y en verdad, se transforma a Su imagen y vive en comunión.</p>
+        <p><strong>Construir 1000 arkas de oración.</strong> Una arka de oración es una casa de oración, como la que Dios anunció para todos los pueblos (Isaías 56:7) y como Jesús la reclamó: su casa es casa de oración y no cueva de ladrones (Mateo 21:13; Marcos 11:17). Empezamos pequeños, y creemos que Dios hará crecer lo pequeño hasta que sea mil.</p>
+        <p class="verse">«Yo los llevaré a mi santo monte, y los recrearé en mi casa de oración; sus holocaustos y sus sacrificios serán aceptos sobre mi altar; porque mi casa será llamada casa de oración para todos los pueblos.»<cite>Isaías 56:7, Reina-Valera 1960</cite></p>
+        <p class="verse">«El pequeño vendrá a ser mil, el menor, un pueblo fuerte. Yo Jehová, a su tiempo haré que esto sea cumplido pronto.»<cite>Isaías 60:22, Reina-Valera 1960</cite></p>
+      </div>
+    </div>
+    <div class="values">
+      <h3>Valores</h3>
+      <ul>
+        <li><strong>La intimidad con Dios es fundamental</strong>Cultivamos una relación personal y profunda con Él a través de la oración y la meditación.</li>
+        <li><strong>La Palabra de Dios es nuestra guía</strong>Entendemos y aplicamos la Biblia en la vida diaria.</li>
+        <li><strong>La adoración es una forma de vida</strong>Adoramos en espíritu y en verdad.</li>
+        <li><strong>La transformación es un proceso continuo</strong>El Espíritu Santo nos transforma en la imagen de Cristo.</li>
+        <li><strong>La comunión es esencial</strong>Vivimos unidos, manifestando la presencia de Dios en la comunidad.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="arkas">
+  <div class="wrap">
+    <h2>1000 arkas de oración</h2>
+    <p class="intro">Una arka de oración es una casa de oración para todos los pueblos (Isaías 56:7). Creemos que el pequeño vendrá a ser mil (Isaías 60:22), y empezamos por la primera.</p>
+    <div class="meter-wrap">
+      <div class="count"><span class="n" id="arkas-n">0</span><span class="of">de 1000</span></div>
+      <div class="count-label">arkas de oración levantadas</div>
+      <div class="meter" role="progressbar" aria-label="Arkas de oración levantadas" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0" id="arkas-meter"><div class="meter-fill" id="arkas-fill"></div></div>
+      <p class="meter-status" id="arkas-status"></p>
+    </div>
+    <div class="cta arka-cta">
+      <a class="btn btn-fill" href="https://wa.me/573003666316?text=Hola%2C%20quiero%20levantar%20una%20arka%20de%20oraci%C3%B3n.%0A%0AMi%20nombre%3A%0AMi%20ciudad%3A%0A%C2%BFQui%C3%A9nes%20se%20reunir%C3%ADan%3F%3A%0A%C2%BFD%C3%B3nde%20se%20reunir%C3%ADan%3F%3A" target="_blank" rel="noopener">Quiero levantar una arka de oración</a>
+    </div>
+  </div>
+</section>
+
+<section id="recursos">
+  <div class="wrap">
+    <h2>Recursos</h2>
+    <p class="intro">Juegos, libros y otros materiales para enseñar la Palabra, desarrollados dentro de El Arka.</p>
+    <div class="plan">
+      <div>
+        <h3>7000: La Historia del Futuro</h3>
+        <p>Juego de mesa para toda la familia que recorre los 7000 años de la Biblia, de Génesis a Apocalipsis.</p>
+      </div>
+      <a class="btn btn-fill sans" href="https://el-arka.github.io/7000/" target="_blank" rel="noopener">Ver el juego</a>
+    </div>
+  </div>
+</section>
+
+<section id="videos">
+  <div class="wrap">
+    <h2>Videos</h2>
+    <p class="intro">Enseñanzas y explicaciones en video.</p>
+    <p class="empty">Todavía no hay videos publicados. Cuando estén en YouTube, aparecerán aquí.</p>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="wrap">
+    <h2>Contacto</h2>
+    <p class="contact-name">William Hernández Correa</p>
+    <ul class="contact-list">
+      <li><span>WhatsApp</span><a href="https://wa.me/573003666316" target="_blank" rel="noopener">300 366 6316</a></li>
+      <li><span>Correo</span><a href="mailto:whernandezc@gmail.com">whernandezc@gmail.com</a></li>
+      <li><span>Instagram</span><a href="https://instagram.com/7000_la_historia_del_futuro" target="_blank" rel="noopener">@7000_la_historia_del_futuro</a></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">El Arka, fundada sobre Mateo 24:37-39. Jesucristo es el Señor.</div>
+</footer>
+
+<script>
+  // Cambia solo este número a medida que se levanten arkas de oración.
+  const ARKAS_LEVANTADAS = 0;
+  const META = 1000;
+  (function(){
+    const n = Math.max(0, Math.min(ARKAS_LEVANTADAS, META));
+    document.getElementById('arkas-n').textContent = n;
+    document.getElementById('arkas-fill').style.width = (n / META * 100) + '%';
+    document.getElementById('arkas-meter').setAttribute('aria-valuenow', n);
+    document.getElementById('arkas-status').textContent = n === 0
+      ? 'Aún no hay arkas de oración. La primera está por nacer.'
+      : 'Faltan ' + (META - n) + ' para llegar a mil.';
+  })();
+</script>
+</body>
+</html>
