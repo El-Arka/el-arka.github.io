@@ -114,6 +114,18 @@ blockquote cite{display:block;margin-top:1.2rem;font-family:var(--sans);font-sty
 .plan p{color:var(--tenue);font-size:1rem;max-width:30rem}
 .empty{margin-top:2.6rem;border:1px dashed var(--linea);padding:2rem;color:var(--tenue);font-size:1rem;max-width:34rem}
 
+/* entender los tiempos */
+.signs{list-style:none;margin-top:2.4rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 2rem;max-width:900px}
+.signs li{padding:1rem 0;border-top:1px solid var(--linea);font-size:1rem;color:var(--tenue);line-height:1.6}
+.signs li strong{display:block;color:var(--casco);font-weight:600;margin-bottom:.15rem}
+details.more{margin-top:2.6rem;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);max-width:900px}
+details.more summary{cursor:pointer;padding:1rem 0;font-family:var(--sans);font-weight:500;color:var(--marea);list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:'+';float:right;font-size:1.3rem;line-height:1}
+details.more[open] summary::after{content:'\2212'}
+.more-note{font-family:var(--sans);font-size:.9rem;color:var(--tenue);margin:.2rem 0 .4rem}
+.signs-list{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+
 /* arkas de oración */
 .meter-wrap{margin-top:2.6rem;max-width:34rem}
 .count{display:flex;align-items:baseline;gap:.7rem;font-family:var(--serif)}
@@ -143,6 +155,7 @@ footer{padding:2.5rem 0;border-top:1px solid var(--linea);font-family:var(--sans
     <a class="logo" href="#inicio">El Arka</a>
     <div class="links">
       <a href="#rhema">Palabra Rhema</a>
+      <a href="#tiempos">Entender los tiempos</a>
       <a href="#fundamento">Fundamento</a>
       <a href="#mision">Misión y visión</a>
       <a href="#arkas">Arkas de oración</a>
@@ -184,6 +197,23 @@ footer{padding:2.5rem 0;border-top:1px solid var(--linea);font-family:var(--sans
       «Mas como en los días de Noé, así será la venida del Hijo del Hombre. Porque como en los días antes del diluvio estaban comiendo y bebiendo, casándose y dando en casamiento, hasta el día en que Noé entró en el arca, y no entendieron hasta que vino el diluvio y se los llevó a todos, así será también la venida del Hijo del Hombre».
       <cite>Mateo 24:37-39, Reina-Valera 1960</cite>
     </blockquote>
+  </div>
+</section>
+
+<section id="tiempos">
+  <div class="wrap">
+    <h2>Entender los tiempos</h2>
+    <p class="intro">Jesús comparó los días de Noé con su venida (Mateo 24:37-39): la gente no entendió hasta que vino el diluvio. El Arka existe para preparar a las personas para su segunda venida, para que entiendan los tiempos y las señales, y no sean sorprendidas.</p>
+    <ul class="signs">
+      <li><strong>Discernir las señales</strong>Mateo 16:3; 24:32-33</li>
+      <li><strong>Velar</strong>Mateo 24:42; Lucas 21:36</li>
+      <li><strong>No estar en tinieblas</strong>1 Tesalonicenses 5:4-6</li>
+      <li><strong>Ser entendidos en los tiempos</strong>1 Crónicas 12:32; Daniel 12:10</li>
+    </ul>
+
+    <div class="cta">
+      <a class="btn btn-line" href="senales.html">Ver las señales que Jesús mencionó</a>
+    </div>
   </div>
 </section>
 
@@ -231,7 +261,7 @@ footer{padding:2.5rem 0;border-top:1px solid var(--linea);font-family:var(--sans
       <div>
         <h3>Misión</h3>
         <p class="sub">Lo que hacemos y para quién</p>
-        <p>Ser un refugio en Cristo para personas y familias, y llevarlas a ser como Él mediante la intimidad con Dios, la revelación de Su Palabra, la adoración, la transformación y la comunión, edificando el cuerpo de Cristo por medio de los cinco ministerios.</p>
+        <p>Ser un refugio en Cristo para personas y familias, y llevarlas a ser como Él mediante la intimidad con Dios, la revelación de Su Palabra, la adoración, la transformación y la comunión, edificando el cuerpo de Cristo por medio de los cinco ministerios y preparándolas para la segunda venida de Jesús, para que entiendan los tiempos y no sean sorprendidas.</p>
       </div>
       <div>
         <h3>Visión</h3>
@@ -311,7 +341,7 @@ footer{padding:2.5rem 0;border-top:1px solid var(--linea);font-family:var(--sans
 
 <script>
   // Cambia solo este número a medida que se levanten arkas de oración.
-  const ARKAS_LEVANTADAS = 1;
+  const ARKAS_LEVANTADAS = 0;
   const META = 1000;
   (function(){
     const n = Math.max(0, Math.min(ARKAS_LEVANTADAS, META));
